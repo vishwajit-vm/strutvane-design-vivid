@@ -1,7 +1,7 @@
 /**
  * Package hygiene (production-readiness gate R5, the parts a unit test can see): peers, engines,
- * ESM exports for the JS and the two CSS files, no local-only dependency specs, the lockstep
- * version line (CONSISTENCY item 128) and the files that must ship.
+ * ESM exports for the JS and the two CSS files, no local-only dependency specs, the version
+ * line (plain 0.x, CONSISTENCY #137) and the files that must ship.
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
@@ -31,13 +31,17 @@ describe('package.json', () => {
     expect(pkg.publishConfig).toEqual({ access: 'public', provenance: true })
   })
 
-  it('rides the core train as a 0.2.0-next.N pre-release, never a stable version on latest', () => {
-    expect(pkg.version).toMatch(/^0\.2\.0-next\.\d+$/)
-    const pre = JSON.parse(readFileSync('.changeset/pre.json', 'utf8')) as {
-      mode: string
-      tag: string
+  it('leaves pre mode, so the next release is a plain 0.x version (CONSISTENCY #137)', () => {
+    // Decision #137: no more `-next.N` releases. `changeset pre exit` sets pre.json to "exit" and
+    // keeps the published 0.2.0-next.N until `changeset version` turns it into a plain 0.x
+    // version and deletes pre.json. Either state is valid; staying in pre mode is not.
+    expect(pkg.version).toMatch(/^0\.\d+\.\d+(-next\.\d+)?$/)
+    if (/-next\.\d+$/.test(pkg.version)) {
+      const pre = JSON.parse(readFileSync('.changeset/pre.json', 'utf8')) as { mode: string }
+      expect(pre.mode).toBe('exit')
+    } else {
+      expect(existsSync('.changeset/pre.json')).toBe(false)
     }
-    expect(pre).toMatchObject({ mode: 'pre', tag: 'next' })
   })
 
   it('needs Node 24.3 or newer', () => {
