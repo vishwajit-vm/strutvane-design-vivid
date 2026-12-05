@@ -49,9 +49,17 @@ describe('package.json', () => {
   })
 
   it('has @strutvane/ui and react as peers, never as dependencies', () => {
-    expect(pkg.peerDependencies).toEqual({ '@strutvane/ui': '^0.2.0-next.1', react: '^19.2.0' })
+    expect(pkg.peerDependencies).toEqual({ '@strutvane/ui': '^0.3.0', react: '^19.2.0' })
     expect(pkg.dependencies['@strutvane/ui']).toBeUndefined()
     expect(pkg.dependencies['react']).toBeUndefined()
+  })
+
+  it('never depends on the framework at runtime; it is pinned for tests only, as a peer of ui', () => {
+    // A design draws what ui hands it and never imports the framework. ui needs the framework as a
+    // peer, so the tests pin the published version that ui's peer range accepts.
+    expect(pkg.dependencies['@strutvane/framework']).toBeUndefined()
+    expect(pkg.peerDependencies['@strutvane/framework']).toBeUndefined()
+    expect(pkg.devDependencies['@strutvane/framework']).toMatch(/^0\.3\.\d+$/)
   })
 
   it('tests against the exact ui version the peer range starts at', () => {

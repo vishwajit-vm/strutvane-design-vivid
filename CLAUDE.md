@@ -14,7 +14,7 @@ The file below is synced from strutvane-tooling and is identical in every repo. 
 
 ## Status
 
-- **`0.2.0-next.1` is live on npm (`latest`). Changesets pre mode is exited (decision #137, plain 0.x), so the next `changeset version` makes a plain `0.2.0`.** Built and tested against the published `@strutvane/ui` `0.2.0-next.1` (the peer floor, pinned as a devDependency; `test/package.test.ts` keeps them equal); plain `npm ci` works from the committed lockfile.
+- **`0.3.0` (plain 0.x, decision #137; changesets pre mode is gone) is the 0.3 core-train release; `0.2.0-next.1` was the last pre-release on npm.** Built and tested against the published `@strutvane/ui` `0.3.0` (the peer floor, pinned as a devDependency; `test/package.test.ts` keeps them equal) and `@strutvane/framework` `0.3.0` (devDependency only: ui's peer, never imported here); plain `npm ci` works from the committed lockfile.
 - Gates: conformance 15/15 (9 reference screens), extra dark/rail/override screens, contrast at every hue in 1° steps, coverage ≥ 90/90/85/90, publint `--strict`, attw (`.attw.json` excludes the two CSS entrypoints, which attw can't resolve).
 
 ## Commands

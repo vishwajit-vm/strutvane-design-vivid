@@ -12,7 +12,7 @@
 </div>
 
 > [!NOTE]
-> **Status: `0.2.0-next.1`, implemented and tested, not yet released to npm.** It implements the `@strutvane/ui` v2 Design contract and passes `designConformance()` in full. It ships with the core train (`0.2.0-next.N`) and needs `@strutvane/ui` `^0.2.0-next.1`.
+> **Status: `0.3.0` on the core train.** It implements the `@strutvane/ui` v2 Design contract and passes `designConformance()` in full. It ships with the core train (plain 0.x versions: 0.3.0, 0.3.1, ...) and needs `@strutvane/ui` `^0.3.0` (which runs on `@strutvane/framework` 0.3).
 
 ## What it is
 
@@ -41,7 +41,7 @@ or by hand:
 npm install @strutvane/design-vivid
 ```
 
-`@strutvane/ui` (`^0.2.0-next.1`) and `react` (`^19.2.0`) are peer dependencies.
+`@strutvane/ui` (`^0.3.0`) and `react` (`^19.2.0`) are peer dependencies.
 
 ## Use
 

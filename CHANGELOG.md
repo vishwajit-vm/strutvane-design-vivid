@@ -1,5 +1,15 @@
 # @strutvane/design-vivid
 
+## 0.3.0
+
+### Minor Changes
+
+- Works with the 0.3 core train: the peer dependency is now `@strutvane/ui` `^0.3.0` (it was
+  `^0.2.0-next.1`, which ui 0.3 does not satisfy, so 0.3 apps could not install Vivid). Built and
+  tested against the published `@strutvane/ui` 0.3.0 and `@strutvane/framework` 0.3.0. Versions are
+  plain 0.x from now on (0.3.0, 0.3.1, ...), no more `-next.N` pre-releases. No change to the look
+  or the API.
+
 ## 0.2.0-next.1
 
 ### Patch Changes
