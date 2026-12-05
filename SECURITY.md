@@ -27,4 +27,4 @@ A design is presentation code that runs in every admin page, so its risks are ab
 
 ## Supported versions
 
-Vivid has not been released yet. It follows the core train's support policy ([blueprint §8](https://github.com/vishwajit-vm/strutvane/blob/main/docs/18-v2-blueprint.md)).
+Vivid is pre-1.0 (plain 0.x releases on the core train). It follows the core train's support policy ([blueprint §8](https://github.com/vishwajit-vm/strutvane/blob/main/docs/18-v2-blueprint.md)).

@@ -7,6 +7,6 @@ npx changeset
 ```
 
 Before 1.0, breaking changes ride a **minor** bump (blueprint §8, CONSISTENCY item 128); never pick
-`major`. The repo is in pre mode `next`, so versions come out as `0.2.0-next.N` in lockstep with
+`major`. Versions are plain 0.x (0.3.0, 0.3.1, ...; CONSISTENCY #137), in step with
 the core train. The release workflow turns pending changesets into a version bump and a CHANGELOG
 entry and stages the release on npm.
