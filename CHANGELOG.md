@@ -1,5 +1,16 @@
 # @strutvane/design-vivid
 
+## 0.4.0
+
+### Minor Changes
+
+- 58d71fc: For `@strutvane/ui` 0.4 and `@strutvane/framework` 0.4 (the 0.4 core train).
+  
+  - The `@strutvane/ui` peer dependency is now `^0.4.0`.
+  - No visual or API changes: Vivid looks and behaves as in 0.3.
+  
+  **Upgrading:** move `@strutvane/design-vivid`, `@strutvane/ui`, `@strutvane/framework` and `@strutvane/auth` to `^0.4.0` together, then run `npm install`. Design 0.3 with ui 0.4 fails `npm install` (the peer range doesn't match).
+
 ## 0.3.0
 
 ### Minor Changes
