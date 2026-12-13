@@ -14,7 +14,7 @@ The file below is synced from strutvane-tooling and is identical in every repo. 
 
 ## Status
 
-- **`0.3.0` (plain 0.x, decision #137; changesets pre mode is gone) was the 0.3 core-train release; branch `feat/framework-0.4` prepares 0.4.0 for the 0.4 train (peer `@strutvane/ui ^0.4.0`). `0.2.0-next.1` was the last pre-release on npm.** Built and tested against the published `@strutvane/ui` `0.4.0` (the peer floor, pinned as a devDependency; `test/package.test.ts` keeps them equal) and `@strutvane/framework` `0.4.0` (devDependency only: ui's peer, never imported here); plain `npm ci` works from the committed lockfile.
+- **`0.3.0` (plain 0.x, decision #137; changesets pre mode is gone) was the 0.3 core-train release and 0.4.0 the 0.4 one; branch `feat/framework-0.5` prepares 0.5.0 for the 0.5 train (peer `@strutvane/ui ^0.5.0`, plus styles for ui 0.5's admin-screen and many-to-many links parts in `src/styles.ts`). `0.2.0-next.1` was the last pre-release on npm.** Pinned to `@strutvane/ui` `0.5.0` (the peer floor, a devDependency; `test/package.test.ts` keeps them equal) and `@strutvane/framework` `0.5.0` (devDependency only: ui's peer, never imported here). Until ui 0.5.0 is on npm the lockfile still locks 0.4.0 (so `npm ci` fails); the branch was tested against a `npm pack` of the ui 0.5 branch installed with `--no-save`. Once ui 0.5.0 is live: `npm install`, commit the lockfile, re-run the gate.
 - Gates: conformance 15/15 (9 reference screens), extra dark/rail/override screens, contrast at every hue in 1° steps, coverage ≥ 90/90/85/90, publint `--strict`, attw (`.attw.json` excludes the two CSS entrypoints, which attw can't resolve).
 
 ## Commands
