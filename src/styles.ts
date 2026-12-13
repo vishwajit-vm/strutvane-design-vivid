@@ -1,6 +1,7 @@
 /**
  * Vivid's CSS: layout, shape and motion for every slot, plus the `data-sv-part` hooks the
- * behaviour renders (toolbar, chips, pagination, details, palette, menus, empty states).
+ * behaviour renders (toolbar, chips, pagination, details, palette, menus, empty states, and from
+ * ui 0.5 the add-on admin screens, widgets, charts and many-to-many links).
  *
  * Rules this file keeps (tests guard each one):
  * - **Colours only through `var(--sv-*)`.** No literal colour, not even in a gradient or a shadow:
@@ -17,7 +18,9 @@
  * - **No `</style>`**, so the text is safe inside the `<style nonce>` the provider injects.
  *
  * Breakpoints: the sidebar docks from 64rem (1024px); below that it is a drawer. The icon rail only
- * exists while docked.
+ * exists while docked. Below 48rem a screen's details panel stacks under its table and the widget
+ * grid becomes one flex column: a widget's span arrives as an inline `grid-column: span N`, which a
+ * flex item ignores, so stacking needs no `!important`.
  *
  * @module
  */
@@ -226,6 +229,49 @@ ${R} [data-sv-part="shortcuts"] dd{margin:0;color:var(--sv-fg-muted)}
 ${R} [data-sv-part="loading"]{color:var(--sv-fg-muted)}
 ${R} .svv-illustration{display:block;width:min(200px,60%);height:auto;margin:0 auto}
 
+${R} [data-sv-part="screen"],${R} [data-sv-part="screen-body"]{display:grid;gap:16px;min-width:0}
+${R} [data-sv-part="screen-description"],${R} [data-sv-part="screen-refresh"],${R} [data-sv-part="screen-status"],${R} [data-sv-part="screen-period"],${R} [data-sv-part="screen-capped"]{margin:0;color:var(--sv-fg-muted);font-size:var(--sv-font-size-sm)}
+${R} [data-sv-part="screen-status"]:empty{display:none}
+${R} [data-sv-part="screen-tabs"] ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+${R} [data-sv-part="screen-tab"]{display:inline-flex;align-items:center;min-height:calc(var(--sv-control-height) * 0.84);padding:0 14px;border-radius:999px;color:var(--sv-fg-muted);font-size:var(--sv-font-size-sm);font-weight:600;text-decoration:none;transition:background-color 150ms ease-out,color 150ms ease-out}
+${R} [data-sv-part="screen-tab"]:hover{background:var(--sv-surface-muted);color:var(--sv-fg)}
+${R} [data-sv-part="screen-tab"][aria-current="page"]{background-color:var(--sv-accent);background-image:${GRADIENT};color:var(--sv-accent-fg);box-shadow:${GLOW}}
+${R} [data-sv-part="screen-filters"]{display:flex;flex-wrap:wrap;align-items:end;gap:12px;min-width:0}
+${R} [data-sv-part="screen-filters"]>*{min-width:0}
+${R} [data-sv-part="screen-layout"]{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;min-width:0}
+${R} [data-sv-part="screen-layout"]:has([data-sv-part="screen-detail"]){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+${R} [data-sv-part="screen-detail"]{display:grid;gap:12px;min-width:0;padding:calc(var(--sv-space) * 6);background:var(--sv-surface);border:1px solid var(--sv-border);border-radius:var(--sv-radius-lg);box-shadow:var(--sv-shadow-sm);overflow-wrap:anywhere}
+${R} [data-sv-part="screen-fields"]{display:grid;gap:12px;margin:0}
+${R} [data-sv-part="screen-field"]{min-width:0}
+${R} [data-sv-part="screen-fields"] dt{color:var(--sv-fg-muted);font-size:0.6875rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+${R} [data-sv-part="screen-fields"] dd{margin:4px 0 0;overflow-wrap:anywhere;font-weight:500}
+${R} [data-sv-part="screen-links"] ul{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0;padding:0;list-style:none}
+${R} [data-sv-part="screen-link"]{font-size:var(--sv-font-size-sm);font-weight:600}
+${R} [data-sv-part="screen-mono"],${R} [data-sv-part="screen-time"]{font-family:var(--sv-font-mono);font-size:var(--sv-font-size-sm);font-variant-numeric:tabular-nums}
+${R} [data-sv-part="screen-value-empty"]{color:var(--sv-fg-muted)}
+${R} [data-sv-part="screen-code"]{display:grid;gap:6px;justify-items:start;min-width:0}
+${R} [data-sv-part="screen-code"] pre{width:100%;margin:0;padding:12px;font-family:var(--sv-font-mono);font-size:var(--sv-font-size-sm);white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sv-surface-muted);border-radius:var(--sv-radius-md)}
+${R} [data-sv-part="screen-json"] summary{cursor:pointer}
+${R} [data-sv-part="screen-json-list"]{margin:0;padding:0 0 0 14px;list-style:none;font-family:var(--sv-font-mono);font-size:var(--sv-font-size-sm);border-left:2px solid var(--sv-accent-subtle)}
+${R} [data-sv-part="screen-json-key"]{color:var(--sv-fg-muted)}
+${R} [data-sv-part="screen-more"]{justify-self:center}
+${R} [data-sv-part="widget-grid"]{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+${R} [data-sv-part="widget"]{min-width:0}
+${R} [data-sv-part="widget-description"],${R} [data-sv-part="widget-period"],${R} [data-sv-part="widget-change"],${R} [data-sv-part="widget-empty"],${R} [data-sv-part="widget-more"]{margin:0;color:var(--sv-fg-muted);font-size:var(--sv-font-size-sm)}
+${R} [data-sv-part="widget-stat"]{display:grid;gap:4px}
+${R} [data-sv-part="widget-value"]{margin:0;font-size:1.75rem;line-height:1.2;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+${R} [data-sv-part="chart"]{margin:0;min-width:0}
+${R} [data-sv-part="chart-svg"]{display:block;width:100%;height:9rem}
+${R} [data-sv-part="links"]{display:grid;gap:12px;margin-top:24px;min-width:0}
+${R} [data-sv-part="links-note"],${R} [data-sv-part="links-count"],${R} [data-sv-part="links-empty"]{margin:0;color:var(--sv-fg-muted);font-size:var(--sv-font-size-sm)}
+${R} [data-sv-part="links-list"]{display:grid;margin:0;padding:0;list-style:none;background:var(--sv-surface);border:1px solid var(--sv-border);border-radius:var(--sv-radius-lg);box-shadow:var(--sv-shadow-sm)}
+${R} [data-sv-part="link"]{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;min-height:var(--sv-row-height);padding:6px 16px;border-bottom:1px solid var(--sv-border);overflow-wrap:anywhere}
+${R} [data-sv-part="link"]:last-child{border-bottom:0}
+${R} [data-sv-part="link-hidden"]{color:var(--sv-fg-muted);font-style:italic}
+${R} [data-sv-part="link-picker"]{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+${R} [data-sv-part="link-picker"]>*{min-width:0}
+${R} [data-sv-part="link-picker"] .svv-input{width:auto;flex:1 1 12rem;max-width:20rem}
+
 @keyframes svv-fade-in{from{opacity:0}}
 @keyframes svv-pop-in{from{opacity:0;transform:translateY(4px) scale(0.98)}}
 @keyframes svv-shimmer{to{transform:translateX(100%)}}
@@ -250,6 +296,10 @@ ${R} .svv-illustration{display:block;width:min(200px,60%);height:auto;margin:0 a
 .svv-auth{grid-template-columns:minmax(0,1fr)}
 .svv-auth-panel{display:none}
 .svv-auth-brand{display:flex}
+}
+@media (max-width:48rem){
+${R} [data-sv-part="screen-layout"]:has([data-sv-part="screen-detail"]){grid-template-columns:minmax(0,1fr)}
+${R} [data-sv-part="widget-grid"]{display:flex;flex-direction:column}
 }
 @media (max-width:40rem){
 .svv-page-actions{flex-basis:100%}

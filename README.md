@@ -4,7 +4,7 @@
 
 **Colourful, modern dashboards for the Strutvane admin: soft-shadow cards, a gradient active pill, a sidebar that folds into an icon rail, gradient charts and a split sign-in. Light and dark, any brand hue, WCAG AA throughout.**
 
-[![Status: pre-release](https://img.shields.io/badge/status-pre--release-orange)](https://github.com/vishwajit-vm/strutvane/blob/main/docs/14-roadmap.md)
+[![npm](https://img.shields.io/npm/v/@strutvane/design-vivid)](https://www.npmjs.com/package/@strutvane/design-vivid)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Part of Strutvane](https://img.shields.io/badge/ecosystem-Strutvane-1f3a5f)](https://github.com/vishwajit-vm/strutvane)
@@ -12,7 +12,7 @@
 </div>
 
 > [!NOTE]
-> **Status: `0.4.0` on the core train.** It implements the `@strutvane/ui` v2 Design contract and passes `designConformance()` in full. It ships with the core train (plain 0.x versions: 0.4.0, 0.4.1, ...) and needs `@strutvane/ui` `^0.4.0` (which runs on `@strutvane/framework` 0.4).
+> **Status: `0.5.0` on the core train.** It implements the `@strutvane/ui` v2 Design contract and passes `designConformance()` in full. It ships with the core train (plain 0.x versions: 0.5.0, 0.5.1, ...) and needs `@strutvane/ui` `^0.5.0` (which runs on `@strutvane/framework` 0.5).
 
 ## What it is
 
@@ -41,7 +41,7 @@ or by hand:
 npm install @strutvane/design-vivid
 ```
 
-`@strutvane/ui` (`^0.4.0`) and `react` (`^19.2.0`) are peer dependencies.
+`@strutvane/ui` (`^0.5.0`) and `react` (`^19.2.0`) are peer dependencies.
 
 ## Use
 
@@ -127,11 +127,11 @@ Run the gate: `npm run ci` (Biome → `tsc` → Vitest with coverage → tsdown 
 | [`@strutvane/framework`](https://github.com/vishwajit-vm/strutvane-framework) | Backend and database: models, migrations, CRUD API, OpenAPI |
 | [`@strutvane/auth`](https://github.com/vishwajit-vm/strutvane-auth) | Identity, RBAC/ABAC, tenancy |
 | [`@strutvane/ui`](https://github.com/vishwajit-vm/strutvane-ui) | Behaviour-only admin UI and the Design contract |
-| `@strutvane/design-crisp` | The default design: clean and business-first |
+| [`@strutvane/design-crisp`](https://github.com/vishwajit-vm/strutvane-design-crisp) | The default design: clean and business-first |
 | **`@strutvane/design-vivid`** | **This design: colourful, modern dashboards** |
 | [`create-strutvane`](https://github.com/vishwajit-vm/create-strutvane) | Project starter |
 
 ## Links
 
-- [Strutvane blueprint](https://github.com/vishwajit-vm/strutvane) · [v2 blueprint §5.1 (UI designs)](https://github.com/vishwajit-vm/strutvane/blob/main/docs/18-v2-blueprint.md)
+- [Strutvane docs](https://strutvane-docs.vercel.app/) · [Strutvane blueprint](https://github.com/vishwajit-vm/strutvane) · [v2 blueprint §5.1 (UI designs)](https://github.com/vishwajit-vm/strutvane/blob/main/docs/18-v2-blueprint.md)
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [License: MIT](LICENSE)

@@ -112,3 +112,83 @@ describe('the source', () => {
     expect(text).not.toMatch(/\.innerHTML\s*=/)
   })
 })
+
+const R = '[data-sv-design="vivid"]'
+
+/**
+ * The `data-sv-part` hooks `@strutvane/ui` 0.5 added (its docs/design-contract.md §7): add-on
+ * admin screens (RFC-0016) and a record's many-to-many links (RFC-0011).
+ */
+const UI_05_PARTS = [
+  'screen',
+  'screen-description',
+  'screen-body',
+  'screen-status',
+  'screen-refresh',
+  'screen-layout',
+  'screen-more',
+  'screen-tabs',
+  'screen-tab',
+  'screen-filters',
+  'screen-detail',
+  'screen-fields',
+  'screen-field',
+  'screen-links',
+  'screen-link',
+  'screen-mono',
+  'screen-time',
+  'screen-value-empty',
+  'screen-code',
+  'screen-json',
+  'screen-json-list',
+  'screen-json-key',
+  'screen-period',
+  'widget-grid',
+  'widget',
+  'widget-description',
+  'widget-period',
+  'widget-stat',
+  'widget-value',
+  'widget-change',
+  'widget-empty',
+  'widget-more',
+  'chart',
+  'chart-svg',
+  'visually-hidden',
+  'links',
+  'links-note',
+  'links-count',
+  'links-empty',
+  'links-list',
+  'link',
+  'link-hidden',
+  'link-picker',
+] as const
+
+describe('the parts ui 0.5 renders', () => {
+  it('styles every admin-screen and many-to-many links hook', () => {
+    const all = selectors(VIVID_STYLESHEET).join('\n')
+    const missing = UI_05_PARTS.filter((part) => !all.includes(`[data-sv-part="${part}"]`))
+    expect(missing).toEqual([])
+  })
+
+  it('makes widget-grid a 12-column grid that stacks on phones without !important', () => {
+    expect(VIVID_STYLESHEET).toContain(
+      `${R} [data-sv-part="widget-grid"]{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));`,
+    )
+    // A widget's span is an inline grid-column; inside a flex column it has no effect.
+    const narrow = VIVID_STYLESHEET.slice(VIVID_STYLESHEET.indexOf('@media (max-width:48rem)'))
+    expect(narrow).toContain(
+      `${R} [data-sv-part="widget-grid"]{display:flex;flex-direction:column}`,
+    )
+    expect(narrow).toContain(
+      '[data-sv-part="screen-layout"]:has([data-sv-part="screen-detail"]){grid-template-columns:minmax(0,1fr)}',
+    )
+  })
+
+  it('gives charts a height, so the SVG never collapses or overflows', () => {
+    expect(VIVID_STYLESHEET).toContain(
+      `${R} [data-sv-part="chart-svg"]{display:block;width:100%;height:9rem}`,
+    )
+  })
+})
