@@ -19,6 +19,8 @@ interface PackageJson {
   readonly peerDependencies: Record<string, string>
   readonly devDependencies: Record<string, string>
   readonly publishConfig: { readonly access: string; readonly provenance: boolean }
+  readonly homepage: string
+  readonly strutvane: Record<string, unknown>
 }
 
 const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as PackageJson
@@ -91,5 +93,24 @@ describe('package.json', () => {
     expect(pkg.files).toEqual(['dist', 'README.md', 'DESIGN.md', 'CHANGELOG.md', 'LICENSE'])
     for (const file of ['README.md', 'DESIGN.md', 'CHANGELOG.md', 'LICENSE'])
       expect(existsSync(file), file).toBe(true)
+  })
+
+  it('declares the catalogue block of a design package, so design:use accepts it', () => {
+    // Framework 0.6 builds `node strut design:use` from the catalogue: a package counts as a design
+    // only when it is `@strutvane/design-<id>` and its `strutvane` block says kind "design" with the
+    // same id. Without the block it is refused (design_not_declared), as 0.5.0 would be.
+    expect(pkg.strutvane).toMatchObject({
+      kind: 'design',
+      id: 'vivid',
+      displayName: 'Vivid',
+      category: 'design',
+      docs: pkg.homepage,
+    })
+    expect(pkg.name).toBe(`@strutvane/design-${String(pkg.strutvane['id'])}`)
+    // The supported line is the one the ui peer range names: one core train, one range.
+    expect(pkg.strutvane['compat']).toBe(pkg.peerDependencies['@strutvane/ui'])
+    expect(pkg.strutvane['tags']).toContain('design')
+    // Crisp is the installer's default design; Vivid never claims the "default" tag.
+    expect(pkg.strutvane['tags']).not.toContain('default')
   })
 })
