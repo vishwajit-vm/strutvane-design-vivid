@@ -11,6 +11,8 @@
 
 </div>
 
+**npm:** [`@strutvane/design-vivid`](https://www.npmjs.com/package/@strutvane/design-vivid) · **Changelog:** [CHANGELOG.md](CHANGELOG.md) · **Docs:** [strutvane-docs.vercel.app](https://strutvane-docs.vercel.app/)
+
 > [!NOTE]
 > **Status: `0.5.0` on the core train.** It implements the `@strutvane/ui` v2 Design contract and passes `designConformance()` in full. It ships with the core train (plain 0.x versions: 0.5.0, 0.5.1, ...) and needs `@strutvane/ui` `^0.5.0` (which runs on `@strutvane/framework` 0.5).
 
