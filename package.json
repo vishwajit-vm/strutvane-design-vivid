@@ -102,6 +102,23 @@
       "onFail": "error"
     }
   },
+  "strutvane": {
+    "kind": "design",
+    "id": "vivid",
+    "displayName": "Vivid",
+    "description": "Colourful, modern dashboards: soft-shadow cards, gradient charts and an icon rail.",
+    "category": "design",
+    "tags": [
+      "design",
+      "colourful",
+      "modern",
+      "gradient",
+      "light",
+      "dark"
+    ],
+    "compat": "^0.5.0",
+    "docs": "https://github.com/vishwajit-vm/strutvane-design-vivid#readme"
+  },
   "allowScripts": {
     "esbuild@0.18.20": true,
     "esbuild@0.25.12": true,
