@@ -43,7 +43,7 @@ or by hand:
 npm install @strutvane/design-vivid
 ```
 
-`@strutvane/ui` (`^0.5.0`) and `react` (`^19.2.0`) are peer dependencies.
+`@strutvane/ui` (`^0.5.0 || ^0.6.0`) and `react` (`^19.2.0`) are peer dependencies.
 
 ## Use
 

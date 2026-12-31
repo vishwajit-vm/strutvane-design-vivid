@@ -51,7 +51,7 @@ describe('package.json', () => {
   })
 
   it('has @strutvane/ui and react as peers, never as dependencies', () => {
-    expect(pkg.peerDependencies).toEqual({ '@strutvane/ui': '^0.5.0', react: '^19.2.0' })
+    expect(pkg.peerDependencies).toEqual({ '@strutvane/ui': '^0.5.0 || ^0.6.0', react: '^19.2.0' })
     expect(pkg.dependencies['@strutvane/ui']).toBeUndefined()
     expect(pkg.dependencies['react']).toBeUndefined()
   })
@@ -66,7 +66,9 @@ describe('package.json', () => {
 
   it('tests against the exact ui version the peer range starts at', () => {
     // The peer floor must be a published ui version that this repo's own tests ran against.
-    expect(`^${pkg.devDependencies['@strutvane/ui']}`).toBe(pkg.peerDependencies['@strutvane/ui'])
+    // The range may also accept the next train (`|| ^0.6.0`); its first part is the floor.
+    const floor = pkg.peerDependencies['@strutvane/ui']?.split(' || ')[0]
+    expect(`^${pkg.devDependencies['@strutvane/ui']}`).toBe(floor)
   })
 
   it('pins every dependency to an exact registry version (no file:, link: or ranges)', () => {
