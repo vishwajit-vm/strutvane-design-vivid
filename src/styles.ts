@@ -17,6 +17,10 @@
  *   `prefers-reduced-motion`.
  * - **No `</style>`**, so the text is safe inside the `<style nonce>` the provider injects.
  *
+ * Widgets: each widget card is an inline-size container, so a stat value scales with its card
+ * (`cqi`) and stays on one line instead of wrapping mid-number in a narrow column, and a widget's
+ * period select is compact and as wide as its options (design-vivid#26).
+ *
  * Breakpoints: the sidebar docks from 64rem (1024px); below that it is a drawer. The icon rail only
  * exists while docked. Below 48rem a screen's details panel stacks under its table and the widget
  * grid becomes one flex column: a widget's span arrives as an inline `grid-column: span N`, which a
@@ -256,10 +260,12 @@ ${R} [data-sv-part="screen-json-list"]{margin:0;padding:0 0 0 14px;list-style:no
 ${R} [data-sv-part="screen-json-key"]{color:var(--sv-fg-muted)}
 ${R} [data-sv-part="screen-more"]{justify-self:center}
 ${R} [data-sv-part="widget-grid"]{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-${R} [data-sv-part="widget"]{min-width:0}
+${R} [data-sv-part="widget"]{min-width:0;container-type:inline-size}
 ${R} [data-sv-part="widget-description"],${R} [data-sv-part="widget-period"],${R} [data-sv-part="widget-change"],${R} [data-sv-part="widget-empty"],${R} [data-sv-part="widget-more"]{margin:0;color:var(--sv-fg-muted);font-size:var(--sv-font-size-sm)}
+${R} [data-sv-part="widget-period"]{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 8px}
+${R} [data-sv-part="widget-period"] .svv-select{width:auto;max-width:100%;min-height:calc(var(--sv-control-height) * 0.84);padding:2px 8px;font-size:var(--sv-font-size-sm)}
 ${R} [data-sv-part="widget-stat"]{display:grid;gap:4px}
-${R} [data-sv-part="widget-value"]{margin:0;font-size:1.75rem;line-height:1.2;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+${R} [data-sv-part="widget-value"]{margin:0;white-space:nowrap;overflow-wrap:normal;font-size:clamp(1rem,15cqi,1.75rem);line-height:1.2;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
 ${R} [data-sv-part="chart"]{margin:0;min-width:0}
 ${R} [data-sv-part="chart-svg"]{display:block;width:100%;height:9rem}
 ${R} [data-sv-part="links"]{display:grid;gap:12px;margin-top:24px;min-width:0}
