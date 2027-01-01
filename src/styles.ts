@@ -1,7 +1,8 @@
 /**
  * Vivid's CSS: layout, shape and motion for every slot, plus the `data-sv-part` hooks the
  * behaviour renders (toolbar, chips, pagination, details, palette, menus, empty states, and from
- * ui 0.5 the add-on admin screens, widgets, charts and many-to-many links).
+ * ui 0.5 the add-on admin screens, widgets, charts and many-to-many links; from ui 0.6 the board,
+ * the calendar and the list's view switcher of hub RFC-0037).
  *
  * Rules this file keeps (tests guard each one):
  * - **Colours only through `var(--sv-*)`.** No literal colour, not even in a gradient or a shadow:
@@ -20,6 +21,16 @@
  * Widgets: each widget card is an inline-size container, so a stat value scales with its card
  * (`cqi`) and stays on one line instead of wrapping mid-number in a narrow column, and a widget's
  * period select is compact and as wide as its options (design-vivid#26).
+ *
+ * Board and calendar (ui 0.6): ui writes their structure at zero specificity (lanes side by side,
+ * a 7-column table), so these rules only add Vivid's look. Lanes are muted trays of soft-shadow
+ * cards; a lifted card or event is marked by more than colour (ring outline, the pop shadow and a
+ * small lift) and the drop target by a dashed border, as the contract asks. Today is the gradient
+ * disc of the active pill, and the current view mode is that pill. Days of another month use the
+ * muted text colour instead of ui's neutral `opacity`, which would push their text under AA.
+ * Below 40rem a day is ~45px wide, so an event shows its title only: the time is visually hidden
+ * (screen readers still read it) inside the positioned event, and "Reschedule…" stays a 24px
+ * target on one line, cut with an ellipsis (its accessible name is the full "Reschedule <title>").
  *
  * Breakpoints: the sidebar docks from 64rem (1024px); below that it is a drawer. The icon rail only
  * exists while docked. Below 48rem a screen's details panel stacks under its table and the widget
@@ -277,6 +288,37 @@ ${R} [data-sv-part="link-hidden"]{color:var(--sv-fg-muted);font-style:italic}
 ${R} [data-sv-part="link-picker"]{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 ${R} [data-sv-part="link-picker"]>*{min-width:0}
 ${R} [data-sv-part="link-picker"] .svv-input{width:auto;flex:1 1 12rem;max-width:20rem}
+${R} [data-sv-part="view-modes"] ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+${R} [data-sv-part="view-modes"] a{display:inline-flex;align-items:center;min-height:calc(var(--sv-control-height) * 0.84);padding:0 14px;border-radius:999px;color:var(--sv-fg-muted);font-size:var(--sv-font-size-sm);font-weight:600;text-decoration:none;transition:background-color 150ms ease-out,color 150ms ease-out}
+${R} [data-sv-part="view-modes"] a:hover{background:var(--sv-surface-muted);color:var(--sv-fg)}
+${R} [data-sv-part="view-modes"] a[aria-current="page"]{background-color:var(--sv-accent);background-image:${GRADIENT};color:var(--sv-accent-fg);box-shadow:${GLOW}}
+${R} [data-sv-part="board"]{gap:16px;min-width:0;padding-bottom:8px}
+${R} [data-sv-part="board-lane"]{gap:10px;padding:12px;background:var(--sv-surface-muted);border-radius:var(--sv-radius-lg)}
+${R} [data-sv-part="board-lane-heading"]{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0;font-size:var(--sv-font-size-sm);font-weight:700;overflow-wrap:anywhere}
+${R} [data-sv-part="board-lane-count"]{color:var(--sv-fg-muted);font-weight:600;font-variant-numeric:tabular-nums}
+${R} [data-sv-part="board-cards"]{gap:8px}
+${R} [data-sv-part="board-card"]{display:grid;gap:6px;min-width:0;padding:12px;background:var(--sv-surface);border:1px solid var(--sv-border);border-radius:var(--sv-radius-md);box-shadow:var(--sv-shadow-sm);overflow-wrap:anywhere;transition:box-shadow 150ms ease-out,transform 150ms ease-out}
+${R} [data-sv-part="board-card"]:hover{transform:translateY(-1px)}
+${R} [data-sv-part="board-card-title"]{font-weight:600}
+${R} [data-sv-part="board-card"][data-sv-state="lifted"],${R} [data-sv-part="calendar-event"][data-sv-state="lifted"]{outline:2px solid var(--sv-ring);outline-offset:2px;box-shadow:var(--sv-shadow-pop);transform:translateY(-2px)}
+${R} [data-sv-part="board-drop-target"]{padding:12px;border:2px dashed var(--sv-accent-text);border-radius:var(--sv-radius-md);background:var(--sv-accent-subtle);color:var(--sv-fg-muted);font-size:var(--sv-font-size-sm);font-weight:600;text-align:center}
+${R} [data-sv-part="board-empty"],${R} [data-sv-part="board-more"],${R} [data-sv-part="board-too-deep"],${R} [data-sv-part="calendar-empty"],${R} [data-sv-part="calendar-truncated"]{margin:0;color:var(--sv-fg-muted);font-size:var(--sv-font-size-sm)}
+${R} [data-sv-part="view-card-fields"]{gap:2px 8px;color:var(--sv-fg-muted)}
+${R} [data-sv-part="view-card-fields"] dd{color:var(--sv-fg);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+${R} [data-sv-part="calendar-toolbar"]{gap:8px 12px;min-width:0}
+${R} [data-sv-part="calendar-range"]{margin:0;font-weight:700;letter-spacing:-0.01em}
+${R} [data-sv-part="calendar-zone"]{margin:0;color:var(--sv-fg-muted);font-size:var(--sv-font-size-sm)}
+${R} [data-sv-part="calendar-views"]{gap:6px}
+${R} [data-sv-part="calendar-grid"]{background:var(--sv-surface);border-radius:var(--sv-radius-lg);box-shadow:var(--sv-shadow-sm)}
+${R} [data-sv-part="calendar-grid"] th{padding:8px 4px;color:var(--sv-fg-muted);font-size:0.6875rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+${R} [data-sv-part="calendar-day"]{padding:6px;border-color:var(--sv-border)}
+${R} [data-sv-part="calendar-day"][data-sv-outside="true"]{opacity:1;color:var(--sv-fg-muted)}
+${R} [data-sv-part="calendar-day-number"]{display:inline-grid;place-items:center;min-width:1.75rem;height:1.75rem;border-radius:999px;font-size:var(--sv-font-size-sm);font-weight:600;font-variant-numeric:tabular-nums}
+${R} [data-sv-part="calendar-day"][aria-current="date"] [data-sv-part="calendar-day-number"]{background-color:var(--sv-accent);background-image:${GRADIENT};color:var(--sv-accent-fg);font-weight:700;text-decoration:none;box-shadow:${GLOW}}
+${R} [data-sv-part="calendar-events"]{gap:4px;min-height:0;margin-top:4px}
+${R} [data-sv-part="calendar-event"]{display:grid;min-width:0;padding:2px 6px;border:0;border-left:3px solid var(--sv-accent);border-radius:var(--sv-radius-sm);background:var(--sv-accent-subtle);color:var(--sv-fg);font-size:var(--sv-font-size-sm);overflow-wrap:anywhere}
+${R} [data-sv-part="calendar-event-title"]{font-weight:600}
+${R} [data-sv-part="calendar-event-time"]{color:var(--sv-fg-muted);font-family:var(--sv-font-mono);font-size:0.75rem;font-variant-numeric:tabular-nums}
 
 @keyframes svv-fade-in{from{opacity:0}}
 @keyframes svv-pop-in{from{opacity:0;transform:translateY(4px) scale(0.98)}}
@@ -312,6 +354,10 @@ ${R} [data-sv-part="widget-grid"]{display:flex;flex-direction:column}
 .svv-page-actions>*{flex:1 1 auto}
 .svv-topbar-search .svv-button{width:100%}
 .svv-card,${R} [data-sv-part="details"]{padding:16px}
+${R} [data-sv-part="calendar-day"]{padding:4px 2px}
+${R} [data-sv-part="calendar-event"]{position:relative;padding:2px 4px;border-left-width:2px}
+${R} [data-sv-part="calendar-event-time"]{${HIDDEN}}
+${R} [data-sv-part="calendar-event"] .svv-button{display:block;width:100%;min-height:24px;padding:0 2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:0.6875rem}
 }
 @keyframes svv-slide-in{from{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){${R} *,${R} *::before,${R} *::after{animation:none;transition:none}}
