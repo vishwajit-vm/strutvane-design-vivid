@@ -165,6 +165,15 @@ const UI_05_PARTS = [
   'link-picker',
 ] as const
 
+/** The declarations of the first top-level rule whose selector is exactly `${R} ${selector}`. */
+function ruleFor(selector: string): string {
+  const head = `\n${R} ${selector}{`
+  const at = VIVID_STYLESHEET.indexOf(head)
+  if (at < 0) return ''
+  const start = at + head.length
+  return VIVID_STYLESHEET.slice(start, VIVID_STYLESHEET.indexOf('}', start))
+}
+
 describe('the parts ui 0.5 renders', () => {
   it('styles every admin-screen and many-to-many links hook', () => {
     const all = selectors(VIVID_STYLESHEET).join('\n')
@@ -184,6 +193,24 @@ describe('the parts ui 0.5 renders', () => {
     expect(narrow).toContain(
       '[data-sv-part="screen-layout"]:has([data-sv-part="screen-detail"]){grid-template-columns:minmax(0,1fr)}',
     )
+  })
+
+  // design-vivid#26: at 1024px a 3-column stat card has ~113px of content. The value wrapped
+  // mid-number ("32,256." / "78", from the global p{overflow-wrap:anywhere}) and the period
+  // select, 100% wide with full-size padding, cut its label ("Last 30 day").
+  it('keeps a stat value on one line, sized to its card', () => {
+    const rule = ruleFor('[data-sv-part="widget-value"]')
+    expect(rule).toContain('white-space:nowrap')
+    expect(rule).toContain('overflow-wrap:normal')
+    expect(rule).toMatch(/font-size:clamp\([^)]*cqi[^)]*\)/)
+    expect(ruleFor('[data-sv-part="widget"]')).toContain('container-type:inline-size')
+  })
+
+  it('sizes a widget period select to its options, compact, never wider than the card', () => {
+    const rule = ruleFor('[data-sv-part="widget-period"] .svv-select')
+    expect(rule).toContain('width:auto')
+    expect(rule).toContain('max-width:100%')
+    expect(rule).toContain('font-size:var(--sv-font-size-sm)')
   })
 
   it('gives charts a height, so the SVG never collapses or overflows', () => {
