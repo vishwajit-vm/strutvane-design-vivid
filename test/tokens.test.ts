@@ -22,7 +22,7 @@ const THEMES = ['light', 'dark'] as const
 /**
  * Pairs Vivid's stylesheet draws beyond the contract's list: links in a hovered table row, the
  * required marker and errors on the page background, muted labels on hovered menu items and
- * soft accent surfaces.
+ * soft accent surfaces, and (ui 0.6) the ring around a lifted board card on its muted lane tray.
  */
 const VIVID_PAIRS: readonly { fg: ColorToken; bg: ColorToken; min: number }[] = [
   { fg: 'accentText', bg: 'surfaceSubtle', min: 4.5 },
@@ -33,6 +33,7 @@ const VIVID_PAIRS: readonly { fg: ColorToken; bg: ColorToken; min: number }[] = 
   { fg: 'successText', bg: 'bg', min: 4.5 },
   { fg: 'warningText', bg: 'bg', min: 4.5 },
   { fg: 'ring', bg: 'surfaceSubtle', min: 3 },
+  { fg: 'ring', bg: 'surfaceMuted', min: 3 },
   { fg: 'input', bg: 'bg', min: 3 },
 ]
 

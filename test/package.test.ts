@@ -51,7 +51,9 @@ describe('package.json', () => {
   })
 
   it('has @strutvane/ui and react as peers, never as dependencies', () => {
-    expect(pkg.peerDependencies).toEqual({ '@strutvane/ui': '^0.5.0', react: '^19.2.0' })
+    // ui 0.6 is the line this release is built and tested on (it adds the board and calendar
+    // screens Vivid styles). Apps still on ui 0.5 keep design-vivid 0.5.x, which npm picks for them.
+    expect(pkg.peerDependencies).toEqual({ '@strutvane/ui': '^0.6.0', react: '^19.2.0' })
     expect(pkg.dependencies['@strutvane/ui']).toBeUndefined()
     expect(pkg.dependencies['react']).toBeUndefined()
   })
@@ -61,7 +63,7 @@ describe('package.json', () => {
     // peer, so the tests pin the published version that ui's peer range accepts.
     expect(pkg.dependencies['@strutvane/framework']).toBeUndefined()
     expect(pkg.peerDependencies['@strutvane/framework']).toBeUndefined()
-    expect(pkg.devDependencies['@strutvane/framework']).toMatch(/^0\.5\.\d+$/)
+    expect(pkg.devDependencies['@strutvane/framework']).toMatch(/^0\.6\.\d+$/)
   })
 
   it('tests against the exact ui version the peer range starts at', () => {
@@ -107,10 +109,51 @@ describe('package.json', () => {
       docs: pkg.homepage,
     })
     expect(pkg.name).toBe(`@strutvane/design-${String(pkg.strutvane['id'])}`)
-    // The supported line is the one the ui peer range names: one core train, one range.
-    expect(pkg.strutvane['compat']).toBe(pkg.peerDependencies['@strutvane/ui'])
+    expect(pkg.strutvane['compat']).toBe('^0.5.0 || ^0.6.0 || ^0.7.0')
     expect(pkg.strutvane['tags']).toContain('design')
     // Crisp is the installer's default design; Vivid never claims the "default" tag.
     expect(pkg.strutvane['tags']).not.toContain('default')
+  })
+})
+
+describe('strutvane.compat (the framework lines `node strut` loads Vivid on)', () => {
+  // The framework CLI refuses a package whose compat does not accept its own version
+  // (`incompatible_package`, exit 7). compat names framework lines, not ui lines: Vivid never
+  // imports the framework, so it runs on every framework line the tested ui accepts, plus 0.7, so
+  // the 0.7 CLI loads it as soon as framework 0.7.0 is out (crisp and strata do the same).
+  const lines = (range: string): number[] =>
+    range.split('||').map((part) => {
+      const match = /^\^0\.(\d+)\.0$/.exec(part.trim())
+      expect(
+        match,
+        `"${part.trim()}" in "${range}" is a caret range on a whole 0.x line`,
+      ).not.toBeNull()
+      return Number(match?.[1])
+    })
+  const compat = String(pkg.strutvane['compat'])
+  const ui = JSON.parse(readFileSync('node_modules/@strutvane/ui/package.json', 'utf8')) as {
+    readonly version: string
+    readonly peerDependencies: Record<string, string>
+  }
+
+  it('is a list of whole 0.x lines, oldest first, with no gaps', () => {
+    const minors = lines(compat)
+    minors.forEach((minor, i) => {
+      if (i > 0) expect(minor).toBe((minors[i - 1] ?? Number.NaN) + 1)
+    })
+  })
+
+  it('covers every framework line the tested ui accepts', () => {
+    // The installed ui is the one the tests ran against (npm ci from the lockfile).
+    expect(ui.version).toBe(pkg.devDependencies['@strutvane/ui'])
+    for (const minor of lines(ui.peerDependencies['@strutvane/framework'] ?? ''))
+      expect(lines(compat)).toContain(minor)
+  })
+
+  it('covers the framework the tests run against, and the coming 0.7 line', () => {
+    const tested = /^0\.(\d+)\./.exec(pkg.devDependencies['@strutvane/framework'] ?? '')
+    expect(tested).not.toBeNull()
+    expect(lines(compat)).toContain(Number(tested?.[1]))
+    expect(lines(compat)).toContain(7)
   })
 })

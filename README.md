@@ -14,7 +14,7 @@
 **npm:** [`@strutvane/design-vivid`](https://www.npmjs.com/package/@strutvane/design-vivid) · **Changelog:** [CHANGELOG.md](CHANGELOG.md) · **Docs:** [strutvane-docs.vercel.app](https://strutvane-docs.vercel.app/)
 
 > [!NOTE]
-> **Status: `0.5.0` on the core train.** It implements the `@strutvane/ui` v2 Design contract and passes `designConformance()` in full. It ships with the core train (plain 0.x versions: 0.5.0, 0.5.1, ...) and needs `@strutvane/ui` `^0.5.0` (which runs on `@strutvane/framework` 0.5).
+> **Status: the 0.6 line on the core train.** It implements the `@strutvane/ui` v2 Design contract, passes `designConformance()` in full and styles ui 0.6's board and calendar screens. It needs `@strutvane/ui` `^0.6.0`, and `node strut` loads it on `@strutvane/framework` 0.5, 0.6 and 0.7. Still on ui 0.5? Stay on `@strutvane/design-vivid` 0.5.x (npm picks it for you).
 
 ## What it is
 
@@ -43,7 +43,7 @@ or by hand:
 npm install @strutvane/design-vivid
 ```
 
-`@strutvane/ui` (`^0.5.0`) and `react` (`^19.2.0`) are peer dependencies.
+`@strutvane/ui` (`^0.6.0`) and `react` (`^19.2.0`) are peer dependencies.
 
 ## Use
 
