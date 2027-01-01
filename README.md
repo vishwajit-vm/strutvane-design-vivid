@@ -137,3 +137,9 @@ Run the gate: `npm run ci` (Biome → `tsc` → Vitest with coverage → tsdown 
 
 - [Strutvane docs](https://strutvane-docs.vercel.app/) · [Strutvane blueprint](https://github.com/vishwajit-vm/strutvane) · [v2 blueprint §5.1 (UI designs)](https://github.com/vishwajit-vm/strutvane/blob/main/docs/18-v2-blueprint.md)
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [License: MIT](LICENSE)
+
+## Author
+
+Strutvane is created and maintained by **Vishwajit Mall** — [@vishwajitvm](https://github.com/vishwajitvm) · vishwajitmall50@gmail.com
+
+Trademarks: see [TRADEMARKS.md](TRADEMARKS.md).
