@@ -109,7 +109,7 @@ describe('package.json', () => {
       docs: pkg.homepage,
     })
     expect(pkg.name).toBe(`@strutvane/design-${String(pkg.strutvane['id'])}`)
-    expect(pkg.strutvane['compat']).toBe('^0.5.0 || ^0.6.0 || ^0.7.0')
+    expect(pkg.strutvane['compat']).toBe('^0.5.0 || ^0.6.0 || ^0.7.0 || ^0.8.0')
     expect(pkg.strutvane['tags']).toContain('design')
     // Crisp is the installer's default design; Vivid never claims the "default" tag.
     expect(pkg.strutvane['tags']).not.toContain('default')
@@ -119,8 +119,9 @@ describe('package.json', () => {
 describe('strutvane.compat (the framework lines `node strut` loads Vivid on)', () => {
   // The framework CLI refuses a package whose compat does not accept its own version
   // (`incompatible_package`, exit 7). compat names framework lines, not ui lines: Vivid never
-  // imports the framework, so it runs on every framework line the tested ui accepts, plus 0.7, so
-  // the 0.7 CLI loads it as soon as framework 0.7.0 is out (crisp and strata do the same).
+  // imports the framework, so it runs on every framework line the tested ui accepts, plus 0.7 and
+  // 0.8, so the 0.8 CLI loads it and the hub catalogue offers it to 0.8 apps (crisp and strata do
+  // the same).
   const lines = (range: string): number[] =>
     range.split('||').map((part) => {
       const match = /^\^0\.(\d+)\.0$/.exec(part.trim())
@@ -150,10 +151,11 @@ describe('strutvane.compat (the framework lines `node strut` loads Vivid on)', (
       expect(lines(compat)).toContain(minor)
   })
 
-  it('covers the framework the tests run against, and the coming 0.7 line', () => {
+  it('covers the framework the tests run against, and the 0.7 and 0.8 lines', () => {
     const tested = /^0\.(\d+)\./.exec(pkg.devDependencies['@strutvane/framework'] ?? '')
     expect(tested).not.toBeNull()
     expect(lines(compat)).toContain(Number(tested?.[1]))
     expect(lines(compat)).toContain(7)
+    expect(lines(compat)).toContain(8)
   })
 })

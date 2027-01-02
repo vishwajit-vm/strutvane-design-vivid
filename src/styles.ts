@@ -32,6 +32,16 @@
  * (screen readers still read it) inside the positioned event, and "Reschedule…" stays a 24px
  * target on one line, cut with an ellipsis (its accessible name is the full "Reschedule <title>").
  *
+ * Account popups (ui 0.6.1+: the workspace switcher and user menu). ui sizes and lays them out at
+ * zero specificity, and `.svv-popover`'s class-level `max-width:calc(100vw - 32px)` (with its
+ * 220px `min-width`) beat ui's `min(24rem,…)` limit, so a long workspace name or email grew the
+ * panel to the whole screen, and Vivid's link rule turned the Profile item into an accent link. Both
+ * panels now size to their content between 16rem and 24rem inside the screen (ui keeps placing
+ * them: no inset here); the workspaces are a column that scrolls on its own under the search box;
+ * the user menu is the identity above a column of rows with the menu hover; a menu link is a row.
+ * ui's 44px rows and its outline on the keyboard's active workspace stay (the same approach as
+ * design-strata#31, where a popover row rule also laid the containers out as one row).
+ *
  * Breakpoints: the sidebar docks from 64rem (1024px); below that it is a drawer. The icon rail only
  * exists while docked. Below 48rem a screen's details panel stacks under its table and the widget
  * grid becomes one flex column: a widget's span arrives as an inline `grid-column: span N`, which a
@@ -230,6 +240,21 @@ ${R} [data-sv-part="palette-list"] [aria-selected="true"]{background:var(--sv-ac
 ${R} [data-sv-part="palette-group"]{padding:8px 10px 2px;color:var(--sv-fg-muted);font-size:0.6875rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
 ${R} [data-sv-part="menu"] [role="menuitemcheckbox"],${R} [data-sv-part="menu"] [role="menuitem"]{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:var(--sv-radius-md);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 ${R} [data-sv-part="menu"] [role="menuitemcheckbox"]:hover,${R} [data-sv-part="menu"] [role="menuitem"]:hover{background:var(--sv-surface-muted)}
+${R} [data-sv-part="user-menu"] .svv-popover,${R} [data-sv-part="workspace-switcher"] .svv-popover{min-width:min(16rem,calc(100vw - 32px));max-width:min(24rem,calc(100vw - 32px));margin-top:6px}
+${R} [data-sv-part="workspace-switcher"] .svv-popover{display:flex;flex-direction:column;gap:6px}
+${R} [data-sv-part="workspace-search"]{flex:none}
+${R} [data-sv-part="workspace-list"]{display:flex;flex-direction:column;gap:2px;min-height:0;max-height:min(60vh,24rem);overflow-y:auto;overscroll-behavior:contain}
+${R} [data-sv-part="workspace-option"]{display:block;flex:none;padding:8px 10px;border-radius:var(--sv-radius-md);overflow-wrap:anywhere;cursor:pointer}
+${R} [data-sv-part="workspace-option"]:hover,${R} [data-sv-part="workspace-option"][data-sv-active="true"]{background:var(--sv-surface-muted)}
+${R} [data-sv-part="workspace-option"][aria-selected="true"]{font-weight:600}
+${R} [data-sv-part="workspace-count"]{flex:none;margin:0;padding:0 10px;font-size:var(--sv-font-size-sm);color:var(--sv-fg-muted)}
+${R} [data-sv-part="user-menu-identity"]{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:start;margin-bottom:6px;padding:8px 10px 10px;border-bottom:1px solid var(--sv-border)}
+${R} [data-sv-part="user-menu-identity"]>p{grid-column:2;min-width:0;margin:0;overflow-wrap:anywhere}
+${R} [data-sv-part="user-menu-email"],${R} [data-sv-part="user-menu-roles"],${R} [data-sv-part="user-menu-workspace"],${R} [data-sv-part="user-menu-impersonation"]{font-size:var(--sv-font-size-sm);color:var(--sv-fg-muted)}
+${R} [data-sv-part="user-menu-items"],${R} [data-sv-part="user-menu-group"],${R} [data-sv-part="user-menu-theme"]{display:flex;flex-direction:column;gap:2px}
+${R} [data-sv-part="user-menu-group-label"]{padding:4px 10px;color:var(--sv-fg-muted);font-size:0.6875rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+${R} [data-sv-part="user-menu-item"]{display:flex;align-items:center;gap:8px;width:100%;padding:0 10px;border:0;border-radius:var(--sv-radius-md);background:none;color:inherit;font:inherit;text-align:start;text-decoration:none;overflow-wrap:anywhere;cursor:pointer}
+${R} [data-sv-part="user-menu-item"]:hover,${R} [data-sv-part="user-menu-item"]:focus-visible{background:var(--sv-surface-muted)}
 ${R} [data-sv-part="empty"]{display:grid;justify-items:center;gap:12px;padding:40px 16px;text-align:center;color:var(--sv-fg-muted)}
 ${R} [data-sv-part="filters"]{display:flex;flex-wrap:wrap;align-items:end;gap:12px;min-width:0}
 ${R} [data-sv-part="chip-list"]{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
